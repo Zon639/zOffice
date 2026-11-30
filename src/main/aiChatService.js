@@ -752,7 +752,6 @@ class AiChatService {
         d.receivedDate ? `  Ngày ban hành/nhận: ${d.receivedDate}` : "",
         d.dueDate ? `  Hạn xử lý: ${d.dueDate}` : "",
         assignees ? `  Người phụ trách (Zalo): ${assignees}` : "",
-        d.notes ? `  Ghi chú/Chỉ đạo: ${d.notes}` : "",
         d.completionNote ? `  Kết quả hoàn thành: ${d.completionNote}` : "",
         attNames ? `  Tệp đính kèm: ${attNames}` : "",
       ]

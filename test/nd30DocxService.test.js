@@ -12,6 +12,7 @@ const {
   buildDeterministicAssignmentPlan,
   buildCongVanDocxBuffer,
   formatStandardLocationDate,
+  formatDraftLocationDate,
   normalizeCongVanSubject,
   ensureClosingPunctuation,
 } = require("../src/main/nd30DocxService");
@@ -24,6 +25,10 @@ test("formatStandardLocationDate pads single-digit day and months 1, 2 per ND 30
   assert.equal(
     formatStandardLocationDate("Bình Thạnh Đông", new Date(2026, 2, 15)),
     "Bình Thạnh Đông, ngày 15 tháng 3 năm 2026"
+  );
+  assert.equal(
+    formatDraftLocationDate("Bình Thạnh Đông", new Date(2026, 10, 30)),
+    "Bình Thạnh Đông, ngày      tháng      năm 2026"
   );
 });
 
@@ -114,7 +119,8 @@ test("buildCongVanDocxBuffer generates valid ND 30/2020 DOCX archive with requir
   assert.match(extractedText, /BÌNH THẠNH ĐÔNG/);
   assert.match(extractedText, /CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM/);
   assert.match(extractedText, /Độc lập - Tự do - Hạnh phúc/);
-  assert.match(extractedText, /Số: 05\/UBND-VP/);
+  assert.match(extractedText, /Số:\s{6,}\/UBND-VP/);
+  assert.match(extractedText, /Hà Nội, ngày\s{4,}tháng\s{4,}năm \d{4}/);
   assert.match(extractedText, /Kính gửi: Phòng Kinh tế/);
   assert.match(extractedText, /\.\/\./);
   assert.match(extractedText, /Nơi nhận:/);
@@ -305,4 +311,145 @@ test("draftPlanWithAi fills only red-slot fields while preserving exact fixed Wo
     plan.bodyParagraphs[3],
     "Văn phòng HĐND và UBND xã thông báo ý kiến chỉ đạo của UBND xã đến Phòng Văn hóa - Xã hội biết, phối hợp triển khai thực hiện./."
   );
+});
+
+test("buildDeterministicAssignmentPlan without notes distinguishes report vs local-only tasks", () => {
+  const cfg = {
+    ...DEFAULT_ND30_SETTINGS,
+    parentAgency: "UBND XÃ BÌNH THẠNH ĐÔNG",
+    issuingAgency: "VĂN PHÒNG HĐND VÀ UBND",
+    agencyCode: "VP",
+    departmentCode: "TH",
+  };
+
+  const reportPlan = buildDeterministicAssignmentPlan(
+    {
+      docNumber: "11625/SKHCN-TĐC",
+      issuer: "Sở Khoa học và Công nghệ tỉnh An Giang",
+      receivedDate: "2026-11-25",
+      dueDate: "2026-12-08T17:00",
+      department: "Phòng Văn hóa - Xã hội",
+      title: "Báo cáo kết quả thực hiện Quyết định số 876/QĐ-TTg",
+    },
+    cfg
+  );
+  assert.match(
+    reportPlan.bodyParagraphs[2],
+    /tổng hợp, báo cáo gửi về Sở Khoa học và Công nghệ tỉnh An Giang \*\*trước ngày 08\/12\/2026\.\*\*/
+  );
+
+  const localOnlyPlan = buildDeterministicAssignmentPlan(
+    {
+      docNumber: "512/SVHTT-VP",
+      issuer: "Sở Văn hóa và Thể thao tỉnh An Giang",
+      receivedDate: "2026-04-10",
+      dueDate: "2026-04-21T17:00",
+      department: "Phòng Văn hóa - Xã hội",
+      title: "Tổ chức các hoạt động hưởng ứng Ngày Sách và Văn hóa đọc Việt Nam năm 2026",
+    },
+    cfg
+  );
+  assert.match(
+    localOnlyPlan.bodyParagraphs[2],
+    /tổ chức triển khai thực hiện theo quy định \*\*trước ngày 21\/04\/2026\.\*\*/
+  );
+  assert.doesNotMatch(localOnlyPlan.bodyParagraphs[2], /gửi về/i);
+});
+
+test("draftPlanWithAi reads superior attachment, appends missing report recipient when required, and omits it for local-only tasks", async () => {
+  const { Nd30DocxService } = require("../src/main/nd30DocxService");
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "nd30-att-"));
+  const supPdfPath = path.join(tmpDir, "superior.pdf");
+  fs.writeFileSync(supPdfPath, Buffer.from("%PDF-1.4\n%fake-pdf\n"));
+
+  const baseSettings = {
+    ...DEFAULT_ND30_SETTINGS,
+    parentAgency: "UBND XÃ BÌNH THẠNH ĐÔNG",
+    issuingAgency: "VĂN PHÒNG HĐND VÀ UBND",
+    agencyCode: "VP",
+    departmentCode: "TH",
+  };
+
+  try {
+    // 1. Superior reply required (different agency from issuer, AI forgot "gửi về ..." in shortActionClause)
+    let capturedParts = null;
+    const svcReply = new Nd30DocxService({
+      getPublicSettings: () => ({ nd30Settings: baseSettings }),
+      getActiveAiConfig: () => ({ provider: "gemini", apiKey: "fake-key", model: "gemini-2.5-flash" }),
+      callActiveAiForJson: async ({ parts }) => {
+        capturedParts = parts;
+        return JSON.stringify({
+          subject: "V/v báo cáo tình hình thực hiện dự toán ngân sách",
+          incomingDocType: "Công văn",
+          aboutClause: "về việc báo cáo tình hình thực hiện dự toán ngân sách",
+          recipients: ["Phòng Kinh tế"],
+          requiresSuperiorReply: true,
+          reportRecipientAgency: "Sở Tài chính",
+          shortActionClause: "tổng hợp, báo cáo kết quả thực hiện",
+        });
+      },
+    });
+
+    const planReply = await svcReply.draftPlanWithAi(
+      {
+        docNumber: "200/VPUBND-KT",
+        issuer: "Văn phòng UBND tỉnh An Giang",
+        receivedDate: "2026-11-25",
+        dueDate: "2026-12-05T17:00",
+        department: "Phòng Kinh tế",
+        title: "Báo cáo tình hình thực hiện dự toán ngân sách",
+        attachments: [
+          { name: "superior.pdf", path: supPdfPath, category: "superior" },
+        ],
+      },
+      svcReply.getSettings()
+    );
+
+    assert.ok(Array.isArray(capturedParts));
+    assert.equal(capturedParts.length, 2);
+    assert.equal(capturedParts[0].inlineData.mimeType, "application/pdf");
+    assert.match(
+      planReply.bodyParagraphs[2],
+      /tổng hợp, báo cáo kết quả thực hiện(?: và)? gửi về Sở Tài chính \*\*trước ngày 05\/12\/2026\.\*\*/
+    );
+
+    // 2. Local-only task (requiresSuperiorReply: false -> must NOT include "gửi về ...")
+    const svcLocal = new Nd30DocxService({
+      getPublicSettings: () => ({ nd30Settings: baseSettings }),
+      getActiveAiConfig: () => ({ provider: "gemini", apiKey: "fake-key", model: "gemini-2.5-flash" }),
+      callActiveAiForJson: async () =>
+        JSON.stringify({
+          subject: "V/v triển khai hưởng ứng Ngày Sách năm 2026",
+          incomingDocType: "Công văn",
+          aboutClause: "về việc triển khai hưởng ứng Ngày Sách năm 2026",
+          recipients: ["Phòng Văn hóa - Xã hội"],
+          requiresSuperiorReply: false,
+          reportRecipientAgency: "",
+          shortActionClause: "tổ chức triển khai hưởng ứng trên địa bàn xã và gửi về Sở Văn hóa",
+        }),
+    });
+
+    const planLocal = await svcLocal.draftPlanWithAi(
+      {
+        docNumber: "512/SVHTT-VP",
+        issuer: "Sở Văn hóa và Thể thao tỉnh An Giang",
+        receivedDate: "2026-04-10",
+        dueDate: "2026-04-21T17:00",
+        department: "Phòng Văn hóa - Xã hội",
+        title: "Triển khai hưởng ứng Ngày Sách năm 2026",
+        attachments: [
+          { name: "superior.pdf", path: supPdfPath, category: "superior" },
+        ],
+      },
+      svcLocal.getSettings()
+    );
+
+    assert.match(
+      planLocal.bodyParagraphs[2],
+      /tổ chức triển khai hưởng ứng trên địa bàn xã \*\*trước ngày 21\/04\/2026\.\*\*/
+    );
+    assert.doesNotMatch(planLocal.bodyParagraphs[2], /gửi về/i);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });

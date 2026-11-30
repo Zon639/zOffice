@@ -948,8 +948,7 @@ Chi tiết các trường JSON cần trích xuất:
    - "urgent" (nếu có dấu HỎA TỐC, THƯỢNG KHẨN, hoặc yêu cầu hoàn thành ngay trong ngày)
    - "important" (nếu có dấu KHẨN, hoặc nhấn mạnh đôn đốc quan trọng)
    - "normal" (văn bản thông thường)
-7. "notes": Tóm tắt ngắn gọn (2 - 4 ý gạch đầu dòng bằng dấu "• ") về nhiệm vụ cụ thể cần xử lý, yêu cầu phối hợp, hoặc nội dung trọng tâm của văn bản để gửi tin nhắn Zalo giao việc cho người phụ trách.
-8. "suggestedAssigneeHint": Tên cá nhân, phòng ban hoặc bộ phận được đề cập tại mục Nơi nhận / Giao nhiệm vụ (nếu có, dạng chuỗi ngắn gọn).`;
+7. "suggestedAssigneeHint": Tên cá nhân, phòng ban hoặc bộ phận được đề cập tại mục Nơi nhận / Giao nhiệm vụ (nếu có, dạng chuỗi ngắn gọn).`;
 
     parts.push({ text: systemPrompt });
 
@@ -968,7 +967,6 @@ Chi tiết các trường JSON cần trích xuất:
             type: "STRING",
             enum: ["normal", "important", "urgent"],
           },
-          notes: { type: "STRING" },
           suggestedAssigneeHint: { type: "STRING" },
         },
         required: [
@@ -978,7 +976,6 @@ Chi tiết các trường JSON cần trích xuất:
           "receivedDate",
           "dueDate",
           "priority",
-          "notes",
         ],
       },
     });
@@ -1087,8 +1084,7 @@ Chi tiết các trường JSON cần trích xuất:
    - "urgent" (Hỏa tốc, Thượng khẩn)
    - "important" (Khẩn, Quan trọng)
    - "normal" (Thường / Bình thường)
-7. "notes": Tóm tắt ngắn gọn (2 - 4 dòng gạch đầu dòng bằng "• ") về Ý kiến chỉ đạo / bút phê của lãnh đạo trên hệ thống hoặc nội dung công việc trọng tâm cần xử lý để gửi tin nhắn Zalo giao việc.
-8. "suggestedAssigneeHint": Tên chuyên viên, lãnh đạo hoặc phòng ban được phân công xử lý trên trang web hoặc nơi nhận (nếu có).`;
+7. "suggestedAssigneeHint": Tên chuyên viên, lãnh đạo hoặc phòng ban được phân công xử lý trên trang web hoặc nơi nhận (nếu có).`;
 
     parts.push({ text: systemPrompt });
 
@@ -1107,7 +1103,6 @@ Chi tiết các trường JSON cần trích xuất:
             type: "STRING",
             enum: ["normal", "important", "urgent"],
           },
-          notes: { type: "STRING" },
           suggestedAssigneeHint: { type: "STRING" },
         },
         required: [
@@ -1117,7 +1112,6 @@ Chi tiết các trường JSON cần trích xuất:
           "receivedDate",
           "dueDate",
           "priority",
-          "notes",
         ],
       },
     });

@@ -8,6 +8,28 @@ const STANDARD_DEPARTMENTS = [
   "Trạm Y tế",
 ];
 
+// ==================== SVG VECTOR ICONS (UI-UX-PRO-MAX) ====================
+const UI_ICONS = {
+  inbox: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>`,
+  assignDoc: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1"></rect><path d="M9 14l2 2 4-4"></path></svg>`,
+  checkCircle: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`,
+  building: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"></rect><path d="M9 22v-4h6v4"></path><path d="M8 6h.01"></path><path d="M16 6h.01"></path><path d="M12 6h.01"></path><path d="M12 10h.01"></path><path d="M12 14h.01"></path><path d="M16 10h.01"></path><path d="M16 14h.01"></path><path d="M8 10h.01"></path><path d="M8 14h.01"></path></svg>`,
+  user: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>`,
+  paperclip: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>`,
+  calendar: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>`,
+  clock: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`,
+  alert: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`,
+  flame: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>`,
+  cloud: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>`,
+  message: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>`,
+  edit: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>`,
+  trash: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>`,
+  rotateLeft: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>`,
+  note: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>`,
+  emptyFolder: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>`,
+  emptyCheck: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`,
+};
+
 // ==================== STATE MANAGEMENT ====================
 const state = {
   documents: [],
@@ -234,10 +256,13 @@ function getEffectiveTab(doc) {
 
 function getDeadlineInfo(doc) {
   if (doc.status === "completed") {
+    const doneDate = formatDateOnlyVN(doc.completedAt || doc.updatedAt);
     return {
       type: "completed",
       label: `Hoàn thành: ${formatDateTimeVN(doc.completedAt || doc.updatedAt)}`,
       relativeText: "Đã hoàn thành",
+      primaryDateText: `Hoàn thành: ${doneDate}`,
+      badgeSubText: "Đã xử lý",
     };
   }
   if (!doc.dueDate) {
@@ -245,10 +270,13 @@ function getDeadlineInfo(doc) {
       type: "normal",
       label: "Không thời hạn",
       relativeText: "Không giới hạn",
+      primaryDateText: "Không thời hạn",
+      badgeSubText: "",
     };
   }
 
-  const dueMs = new Date(doc.dueDate).getTime();
+  const dueDateObj = new Date(doc.dueDate);
+  const dueMs = dueDateObj.getTime();
   const diffMs = dueMs - Date.now();
   const absMs = Math.abs(diffMs);
 
@@ -266,23 +294,46 @@ function getDeadlineInfo(doc) {
     durationStr = `${mins} phút`;
   }
 
+  let shortDur = "";
+  if (days >= 2) {
+    shortDur = `${days} ngày`;
+  } else if (days === 1) {
+    shortDur = hours > 0 ? `1 ngày ${hours}h` : "1 ngày";
+  } else if (hours > 0) {
+    shortDur = mins > 0 ? `${hours}h${mins}p` : `${hours} giờ`;
+  } else {
+    shortDur = `${mins} phút`;
+  }
+
+  const dateOnly = formatDateOnlyVN(doc.dueDate);
+  const hh = String(dueDateObj.getHours()).padStart(2, "0");
+  const mm = String(dueDateObj.getMinutes()).padStart(2, "0");
+  const showTime = (hh !== "17" && hh !== "00") || mm !== "00";
+  const dateDisplay = showTime ? `${dateOnly} • ${hh}:${mm}` : dateOnly;
+
   if (diffMs < 0) {
     return {
       type: "overdue",
       label: `Quá hạn ${durationStr} (${formatDateTimeVN(doc.dueDate)})`,
       relativeText: `${durationStr}`,
+      primaryDateText: `Hạn: ${dateDisplay}`,
+      badgeSubText: `Quá hạn ${shortDur}`,
     };
   } else if (diffMs <= 24 * 3600 * 1000) {
     return {
       type: "soon",
       label: `Sắp đến hạn: còn ${durationStr} (${formatDateTimeVN(doc.dueDate)})`,
       relativeText: `còn ${durationStr}`,
+      primaryDateText: `Hạn: ${dateDisplay}`,
+      badgeSubText: `Còn ${shortDur}`,
     };
   } else {
     return {
       type: "normal",
       label: `Hạn: ${formatDateTimeVN(doc.dueDate)} (còn ${durationStr})`,
       relativeText: `còn ${durationStr}`,
+      primaryDateText: `Hạn: ${dateDisplay}`,
+      badgeSubText: `Còn ${shortDur}`,
     };
   }
 }
@@ -309,7 +360,6 @@ function buildMessageFromTemplate(doc, templateType) {
   const deadlineInfo = getDeadlineInfo(doc);
   const docNum = doc.docNumber || "Không số";
   const issuerLine = doc.issuer ? `\n• Cơ quan ban hành: ${doc.issuer}` : "";
-  const notesLine = doc.notes ? `\n• Nội dung chỉ đạo: ${doc.notes}` : "";
   const dueFormatted = formatDateTimeVN(doc.dueDate);
 
   switch (templateType) {
@@ -319,7 +369,7 @@ function buildMessageFromTemplate(doc, templateType) {
         `Kính gửi: {assigneeName}\n` +
         `• Số/Ký hiệu: ${docNum}${issuerLine}\n` +
         `• Trích yếu: ${doc.title}\n` +
-        `• Hạn xử lý: ${dueFormatted}${notesLine}\n\n` +
+        `• Hạn xử lý: ${dueFormatted}\n\n` +
         `Nhờ anh/chị kiểm tra văn bản và triển khai xử lý đúng tiến độ.`
       );
 
@@ -328,7 +378,7 @@ function buildMessageFromTemplate(doc, templateType) {
         `⏰ [NHẮC HẠN XỬ LÝ VĂN BẢN]\n` +
         `Kính gửi: {assigneeName}\n` +
         `Văn bản số ${docNum} ("${doc.title}") sắp đến hạn xử lý:\n` +
-        `• Hạn hoàn thành: ${dueFormatted} (${deadlineInfo.relativeText})${notesLine}\n\n` +
+        `• Hạn hoàn thành: ${dueFormatted} (${deadlineInfo.relativeText})\n\n` +
         `Nhờ anh/chị rà soát tiến độ và hoàn thành trước thời hạn.`
       );
 
@@ -337,7 +387,7 @@ function buildMessageFromTemplate(doc, templateType) {
         `🚨 [ĐÔN ĐỐC VĂN BẢN QUÁ HẠN]\n` +
         `Kính gửi: {assigneeName}\n` +
         `Văn bản số ${docNum} ("${doc.title}") hiện ĐÃ QUÁ HẠN xử lý!\n` +
-        `• Hạn xử lý: ${dueFormatted} (Đã trễ ${deadlineInfo.relativeText})${notesLine}\n\n` +
+        `• Hạn xử lý: ${dueFormatted} (Đã trễ ${deadlineInfo.relativeText})\n\n` +
         `Đề nghị anh/chị khẩn trương xử lý và phản hồi kết quả ngay!`
       );
 
@@ -580,7 +630,6 @@ function renderTabsAndDocuments() {
         doc.issuer,
         doc.department,
         doc.specialistName,
-        doc.notes,
         doc.completionNote,
         ...(doc.assignees || []).map((a) => a.displayName),
       ]
@@ -614,9 +663,9 @@ function renderTabsAndDocuments() {
       completed: "Chưa có văn bản nào hoàn thành",
     };
     const emptyIcons = {
-      processing: "📂",
-      overdue: "🎉",
-      completed: "📋",
+      processing: UI_ICONS.emptyFolder,
+      overdue: UI_ICONS.emptyCheck,
+      completed: UI_ICONS.emptyFolder,
     };
     container.innerHTML = `
       <div class="empty-state-box">
@@ -625,7 +674,7 @@ function renderTabsAndDocuments() {
         <p class="empty-state-desc">
           Bạn có thể thêm văn bản mới cần xử lý, gán người phụ trách từ danh bạ Zalo và gửi thông báo tự động.
         </p>
-        <button class="btn btn-primary" onclick="openDocModal()">＋ Thêm Văn Bản Cần Xử Lý</button>
+        <button type="button" class="btn btn-primary" onclick="openDocModal()">＋ Thêm Văn Bản Cần Xử Lý</button>
       </div>
     `;
     return;
@@ -647,7 +696,7 @@ function getAttachmentCategoryMeta(att) {
   if (cat === "assignment") {
     return {
       key: "assignment",
-      icon: "📋",
+      icon: UI_ICONS.assignDoc,
       shortLabel: "VB Giao việc",
       fullLabel: "Văn bản giao việc",
       chipClass: "cat-assignment",
@@ -656,7 +705,7 @@ function getAttachmentCategoryMeta(att) {
   if (cat === "completed") {
     return {
       key: "completed",
-      icon: "✅",
+      icon: UI_ICONS.checkCircle,
       shortLabel: "VB Phúc đáp",
       fullLabel: "Văn bản phúc đáp thực hiện của cơ quan chuyên môn",
       chipClass: "cat-completed",
@@ -664,7 +713,7 @@ function getAttachmentCategoryMeta(att) {
   }
   return {
     key: "superior",
-    icon: "🏛️",
+    icon: UI_ICONS.building,
     shortLabel: "VB Cấp trên",
     fullLabel: "Văn bản của ngành cấp trên",
     chipClass: "cat-superior",
@@ -676,9 +725,9 @@ function renderDocumentCard(doc) {
   const deadline = getDeadlineInfo(doc);
 
   const priorityMap = {
-    normal: { label: "📄 Thường", cls: "priority-normal" },
-    important: { label: "⚠️ Khẩn", cls: "priority-important" },
-    urgent: { label: "🔥 Hỏa tốc", cls: "priority-urgent" },
+    normal: { label: "Thường", icon: UI_ICONS.inbox, cls: "priority-normal" },
+    important: { label: "Khẩn", icon: UI_ICONS.alert, cls: "priority-important" },
+    urgent: { label: "Hỏa tốc", icon: UI_ICONS.flame, cls: "priority-urgent" },
   };
   const prio = priorityMap[doc.priority] || priorityMap.normal;
 
@@ -702,7 +751,7 @@ function renderDocumentCard(doc) {
               class="assignee-quick-msg-btn"
               title="Nhắn Zalo riêng cho ${escapeHtml(a.displayName)}"
               onclick="openSendZaloModal('${escapeHtml(doc.id)}', '${escapeHtml(a.userId)}')"
-            >💬</button>
+            >${UI_ICONS.message}</button>
           </span>
         `
           )
@@ -715,7 +764,7 @@ function renderDocumentCard(doc) {
     attachments.length > 0
       ? `
       <div class="attachments-row">
-        <span class="row-label">📎 Tệp văn bản (${attachments.length}):</span>
+        <span class="row-label">${UI_ICONS.paperclip} Tệp văn bản (${attachments.length}):</span>
         ${attachments
           .map((att) => {
             const catMeta = getAttachmentCategoryMeta(att);
@@ -741,7 +790,7 @@ function renderDocumentCard(doc) {
     ? `<span class="last-sent-log" onclick="openSendZaloModal('${escapeHtml(
         doc.id
       )}')" title="Xem lịch sử gửi tin nhắn Zalo">
-        ✓ Đã gửi Zalo (${logs.length} lần) • Gần nhất: ${formatDateTimeVN(lastLog.sentAt)}
+        ${UI_ICONS.checkCircle} Đã gửi Zalo (${logs.length} lần) • ${formatDateTimeVN(lastLog.sentAt)}
       </span>`
     : "";
 
@@ -749,7 +798,7 @@ function renderDocumentCard(doc) {
     ? `<span class="sheet-sync-badge error" onclick="syncSingleDocToSheet('${escapeHtml(
         doc.id
       )}')" title="Lỗi đồng bộ Google Sheet: ${escapeHtml(doc.sheetSyncError)} — Bấm để thử lại">
-        ⚠ Lỗi Sheet (Thử lại)
+        ${UI_ICONS.alert} Lỗi Sheet (Thử lại)
       </span>`
     : doc.sheetSyncedAt
     ? `<span class="sheet-sync-badge synced" onclick="syncSingleDocToSheet('${escapeHtml(
@@ -757,47 +806,65 @@ function renderDocumentCard(doc) {
       )}')" title="Đã đồng bộ Google Sheet lúc ${formatDateTimeVN(
         doc.sheetSyncedAt
       )} — Bấm để cập nhật lại">
-        ☁️ Đã lên Sheet
+        ${UI_ICONS.cloud} Đã lên Sheet
       </span>`
     : state.geminiSettings?.googleSheetWebhookUrl
     ? `<span class="sheet-sync-badge pending" onclick="syncSingleDocToSheet('${escapeHtml(
         doc.id
       )}')" title="Bấm để đẩy văn bản này lên Google Sheet tổng hợp">
-        ☁️ Chưa lên Sheet
+        ${UI_ICONS.cloud} Chưa lên Sheet
       </span>`
     : "";
 
   const departmentBadgeHtml = doc.department
-    ? `<span class="dept-badge" title="Phòng ban chuyên môn phụ trách">🏢 ${escapeHtml(
+    ? `<span class="dept-badge" title="Phòng ban chuyên môn phụ trách">${UI_ICONS.building} ${escapeHtml(
         doc.department
       )}</span>`
     : "";
 
   const specialistBadgeHtml = doc.specialistName
-    ? `<span class="specialist-badge" title="Chuyên viên giao việc / theo dõi">🧑‍💼 CV: ${escapeHtml(
+    ? `<span class="specialist-badge" title="Chuyên viên giao việc / theo dõi">${UI_ICONS.user} CV: ${escapeHtml(
         doc.specialistName
       )}</span>`
     : "";
 
   const zaloBtnLabel =
     effectiveTab === "overdue"
-      ? "🚨 Đôn đốc qua Zalo"
+      ? `${UI_ICONS.alert} <span>Đôn đốc Zalo</span>`
       : effectiveTab === "completed"
-      ? "💬 Gửi xác nhận Zalo"
-      : "💬 Gửi Zalo / Nhắc việc";
+      ? `${UI_ICONS.message} <span>Gửi xác nhận</span>`
+      : `${UI_ICONS.message} <span>Gửi Zalo</span>`;
 
   const statusToggleBtn =
     effectiveTab === "completed"
-      ? `<button class="btn btn-secondary btn-sm" onclick="markDocStatus('${escapeHtml(
+      ? `<button type="button" class="btn btn-secondary btn-xs" onclick="markDocStatus('${escapeHtml(
           doc.id
         )}', 'processing')">
-          ↩ Chuyển về Đang xử lý
+          ${UI_ICONS.rotateLeft} <span>Mở lại</span>
         </button>`
-      : `<button class="btn btn-success-soft btn-sm" onclick="promptCompleteDoc('${escapeHtml(
+      : `<button type="button" class="btn btn-success-soft btn-xs" onclick="promptCompleteDoc('${escapeHtml(
           doc.id
         )}')">
-          ✓ Đánh dấu Đã xử lý
+          ${UI_ICONS.checkCircle} <span>Hoàn thành</span>
         </button>`;
+
+  const deadlineIcon =
+    deadline.type === "overdue"
+      ? UI_ICONS.alert
+      : deadline.type === "soon"
+      ? UI_ICONS.clock
+      : deadline.type === "completed"
+      ? UI_ICONS.checkCircle
+      : UI_ICONS.calendar;
+
+  const secondaryMetaItems = [
+    doc.issuer
+      ? `<span class="issuer-badge" title="Cơ quan ban hành">${UI_ICONS.building} ${escapeHtml(doc.issuer)}</span>`
+      : "",
+    specialistBadgeHtml,
+    lastLogHtml,
+    sheetStatusHtml,
+  ].filter(Boolean);
 
   return `
     <article class="doc-card ${
@@ -809,50 +876,58 @@ function renderDocumentCard(doc) {
     }">
       <div class="doc-card-top">
         <div class="doc-meta-badges">
-          <span class="doc-number-badge">Số: ${escapeHtml(doc.docNumber || "Chưa số")}</span>
-          ${departmentBadgeHtml}
-          ${specialistBadgeHtml}
+          <span class="doc-number-badge" title="Số / Ký hiệu văn bản">
+            <span class="doc-number-prefix">SỐ</span>
+            <span class="doc-number-val">${escapeHtml(doc.docNumber || "Chưa số")}</span>
+          </span>
           ${
-            doc.issuer
-              ? `<span class="issuer-badge">🏛️ ${escapeHtml(doc.issuer)}</span>`
+            doc.priority && doc.priority !== "normal"
+              ? `<span class="priority-badge ${prio.cls}">${prio.icon} ${prio.label}</span>`
               : ""
           }
-          <span class="priority-badge ${prio.cls}">${prio.label}</span>
-          <span class="issuer-badge">Ngày nhận: ${formatDateOnlyVN(doc.receivedDate)}</span>
-          ${lastLogHtml}
-          ${sheetStatusHtml}
+          ${departmentBadgeHtml}
         </div>
 
-        <div class="deadline-pill ${deadline.type}">
-          <span>${
-            deadline.type === "overdue"
-              ? "🚨"
-              : deadline.type === "soon"
-              ? "⏰"
-              : deadline.type === "completed"
-              ? "✅"
-              : "📅"
-          }</span>
-          <span>${escapeHtml(deadline.label)}</span>
+        <div class="doc-time-cluster">
+          ${
+            doc.receivedDate
+              ? `<span class="received-date-badge" title="Ngày nhận văn bản">${UI_ICONS.calendar} Nhận: ${formatDateOnlyVN(doc.receivedDate)}</span>`
+              : ""
+          }
+          <div class="deadline-pill ${deadline.type}" title="${escapeHtml(deadline.label)}">
+            <span class="deadline-main">
+              ${deadlineIcon}
+              <span class="deadline-date-text">${escapeHtml(deadline.primaryDateText)}</span>
+            </span>
+            ${
+              deadline.badgeSubText
+                ? `<span class="deadline-sub-tag">${escapeHtml(deadline.badgeSubText)}</span>`
+                : ""
+            }
+          </div>
         </div>
       </div>
 
       <h3 class="doc-title">${escapeHtml(doc.title)}</h3>
 
-      ${doc.notes ? `<div class="doc-notes">📌 Chỉ đạo / Ghi chú: ${escapeHtml(doc.notes)}</div>` : ""}
+      ${
+        secondaryMetaItems.length > 0
+          ? `<div class="doc-secondary-meta">${secondaryMetaItems.join("")}</div>`
+          : ""
+      }
 
       ${
         doc.status === "completed" && doc.completionNote
-          ? `<div class="doc-completion-banner">✅ <b>Kết quả xử lý:</b> ${escapeHtml(
+          ? `<div class="doc-completion-banner">${UI_ICONS.checkCircle} <div><b>Kết quả xử lý:</b> ${escapeHtml(
               doc.completionNote
-            )}</div>`
+            )}</div></div>`
           : ""
       }
 
       <div class="doc-details-grid">
         <div class="doc-assignees-and-files">
           <div class="assignees-row">
-            <span class="row-label">👤 Người phụ trách:</span>
+            <span class="row-label">${UI_ICONS.user} Phụ trách:</span>
             ${assigneesHtml}
           </div>
           ${attachmentsHtml}
@@ -860,31 +935,36 @@ function renderDocumentCard(doc) {
 
         <div class="doc-actions-cluster">
           <button
-            class="btn btn-zalo btn-sm"
+            type="button"
+            class="btn btn-zalo btn-xs"
             onclick="openSendZaloModal('${escapeHtml(doc.id)}')"
           >
             ${zaloBtnLabel}
           </button>
           <button
-            class="btn btn-secondary btn-sm"
+            type="button"
+            class="btn btn-secondary btn-xs"
             title="Tạo / xuất lại Công văn Giao việc chuẩn Nghị định 30/2020/NĐ-CP (.docx)"
             onclick="generateNd30DocForTask('${escapeHtml(doc.id)}')"
           >
-            📜 Tạo CV NĐ30
+            ${UI_ICONS.assignDoc} <span>CV NĐ30</span>
           </button>
           ${statusToggleBtn}
           <button
-            class="btn btn-secondary btn-sm"
+            type="button"
+            class="btn btn-secondary btn-xs"
             onclick="openDocModal('${escapeHtml(doc.id)}')"
           >
-            ✏️ Sửa / Giao việc
+            ${UI_ICONS.edit} <span>Sửa</span>
           </button>
           <button
-            class="btn btn-ghost btn-sm"
+            type="button"
+            class="btn btn-ghost btn-xs btn-danger-icon"
             title="Xóa văn bản"
+            aria-label="Xóa văn bản"
             onclick="deleteDoc('${escapeHtml(doc.id)}')"
           >
-            🗑️
+            ${UI_ICONS.trash}
           </button>
         </div>
       </div>
@@ -957,7 +1037,6 @@ function openDocModal(docId = null) {
     document.getElementById("docTitleInput").value = doc.title || "";
     setDocModalDatesFromIso(doc.receivedDate || "", (doc.dueDate || "").slice(0, 16));
     document.getElementById("docPriorityInput").value = doc.priority || "normal";
-    document.getElementById("docNotesInput").value = doc.notes || "";
     document.getElementById("docStatusInput").value = doc.status || "processing";
     document.getElementById("docCompletionNoteInput").value = doc.completionNote || "";
     const hasAssignAtt = Array.isArray(doc.attachments)
@@ -1272,9 +1351,6 @@ function applyExtractedDataToForm(ext, sourceLabel, extraActionHtml = "") {
   if (["normal", "important", "urgent"].includes(ext.priority)) {
     document.getElementById("docPriorityInput").value = ext.priority;
   }
-  if (ext.notes) {
-    document.getElementById("docNotesInput").value = ext.notes;
-  }
 
   const hintMsg = ext.suggestedAssigneeHint
     ? `<div style="margin-top:4px;font-size:12px;">💡 <b>Gợi ý bộ phận/người nhận trong văn bản:</b> ${escapeHtml(
@@ -1351,6 +1427,29 @@ function setViewMode(mode) {
   });
 
   workspaceBody.className = `workspace-body mode-${normalizedMode}`;
+
+  const headerMeta = {
+    tasks: {
+      title: "Quản lý Công việc & Văn bản",
+      sub: "Điều hành văn bản đến, giao việc Zalo & tạo công văn NĐ 30/2020",
+    },
+    web: {
+      title: "Cổng Văn bản Điện tử",
+      sub: "Tra cứu trực tiếp iOffice / vOffice & tự động bắt tệp đính kèm",
+    },
+    chat: {
+      title: "Trợ lý Chatbox AI Đa Mô Hình",
+      sub: "Hỏi đáp văn bản, soạn thảo phúc đáp & đôn đốc tiến độ",
+    },
+    dashboard: {
+      title: "Dashboard Tổng hợp Phòng ban",
+      sub: "Theo dõi tiến độ xử lý đồng bộ từ Google Sheet trung tâm",
+    },
+  }[normalizedMode];
+  const titleEl = document.getElementById("headerContextTitle");
+  const subEl = document.getElementById("headerContextSubtitle");
+  if (titleEl && headerMeta) titleEl.textContent = headerMeta.title;
+  if (subEl && headerMeta) subEl.textContent = headerMeta.sub;
 
   if (normalizedMode === "tasks") {
     webPane?.classList.add("hidden");
@@ -3451,7 +3550,6 @@ window.addEventListener("DOMContentLoaded", async () => {
         receivedDate: parsedReceivedIso,
         dueDate: parsedDueIso,
         priority: document.getElementById("docPriorityInput").value,
-        notes: document.getElementById("docNotesInput").value,
         status: document.getElementById("docStatusInput").value,
         completionNote: document.getElementById("docCompletionNoteInput").value,
         assignees: state.formAssignees,

@@ -107,7 +107,6 @@ function createSampleDocuments() {
       status: "processing", // processing | completed (overdue is computed dynamically when status !== 'completed' and dueDate < now)
       assignees: [],
       attachments: [],
-      notes: "Rà soát danh mục hồ sơ cần số hóa, tổng hợp báo cáo trước 17h00 ngày hạn xử lý.",
       completionNote: "",
       completedAt: null,
       createdAt: new Date(now.getTime() - 86400000).toISOString(),
@@ -125,7 +124,6 @@ function createSampleDocuments() {
       status: "processing",
       assignees: [],
       attachments: [],
-      notes: "Văn bản đã quá hạn báo cáo. Cần gửi tin nhắn Zalo đôn đốc các cá nhân phụ trách gửi kết quả ngay.",
       completionNote: "",
       completedAt: null,
       createdAt: new Date(now.getTime() - 4 * 86400000).toISOString(),
@@ -143,7 +141,6 @@ function createSampleDocuments() {
       status: "completed",
       assignees: [],
       attachments: [],
-      notes: "Phối hợp đối chiếu báo giá và hoàn thiện tờ trình phê duyệt.",
       completionNote: "Đã hoàn thành tờ trình số 45/TTr-TCKT và trình lãnh đạo ký duyệt.",
       completedAt: new Date(now.getTime() - 2 * 86400000).toISOString(),
       createdAt: new Date(now.getTime() - 5 * 86400000).toISOString(),
@@ -1061,7 +1058,7 @@ app.whenReady().then(() => {
 
     if (isEdit) {
       const idx = docs.findIndex((d) => d.id === docId);
-      const existing = docs[idx];
+      const { notes: _removedNotes, ...existing } = docs[idx];
       const updated = {
         ...existing,
         docNumber: String(docData.docNumber || "").trim(),
@@ -1075,7 +1072,6 @@ app.whenReady().then(() => {
         status: docData.status || existing.status || "processing",
         assignees: Array.isArray(docData.assignees) ? docData.assignees : [],
         attachments: processedAttachments,
-        notes: String(docData.notes || "").trim(),
         completionNote:
           docData.completionNote !== undefined
             ? String(docData.completionNote).trim()
@@ -1102,7 +1098,6 @@ app.whenReady().then(() => {
         status: docData.status === "completed" ? "completed" : "processing",
         assignees: Array.isArray(docData.assignees) ? docData.assignees : [],
         attachments: processedAttachments,
-        notes: String(docData.notes || "").trim(),
         completionNote: String(docData.completionNote || "").trim(),
         completedAt: docData.status === "completed" ? nowIso : null,
         createdAt: nowIso,
@@ -1133,8 +1128,7 @@ app.whenReady().then(() => {
           !isEdit ||
           (!hasAssignmentAtt &&
             (savedDoc.assignees.length > 0 ||
-              Boolean(savedDoc.department) ||
-              Boolean(savedDoc.notes))));
+              Boolean(savedDoc.department))));
 
       if (shouldAutoGenerate && isAssignmentTrigger && (!hasAssignmentAtt || docData.forceGenerateNd30)) {
         try {

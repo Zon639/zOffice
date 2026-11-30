@@ -221,6 +221,12 @@ function formatStandardLocationDate(location, date = new Date()) {
   return `${loc}, ngày ${dayStr} tháng ${monthStr} năm ${d.getFullYear()}`;
 }
 
+function formatDraftLocationDate(location, date = new Date()) {
+  const loc = String(location || "Hà Nội").trim() || "Hà Nội";
+  const d = date instanceof Date && !Number.isNaN(date.getTime()) ? date : new Date();
+  return `${loc}, ngày      tháng      năm ${d.getFullYear()}`;
+}
+
 function formatDocNumberPadded(num) {
   const raw = String(num ?? "01").trim();
   if (/^\d+$/.test(raw)) {
@@ -366,7 +372,70 @@ function lowercaseFirstForClause(text) {
   return s.charAt(0).toLowerCase() + s.slice(1);
 }
 
-function cleanShortActionClause(rawText, { issuerClean = "", hasDueDate = false } = {}) {
+const SUPERIOR_REPLY_KEYWORDS_REGEX =
+  /(?:báo cáo|lấy ý kiến|góp ý|tham gia ý kiến|xin ý kiến|cung cấp(?:\s+thông tin|\s+danh sách|\s+số liệu|\s+hồ sơ)?|tổng hợp|thống kê|phúc đáp|trả lời|đăng ký|đề xuất|giới thiệu nhân sự|cử cán bộ|cử đại biểu|gửi về|báo cáo về|nộp về|trình\s+(?:ubnd|sở|ban|ngành))/iu;
+
+function inferSuperiorReplyRequirement(doc = {}) {
+  const combined = `${String(doc.title || "")} ${String(doc.notes || "")}`.trim();
+  if (!combined) return false;
+  return SUPERIOR_REPLY_KEYWORDS_REGEX.test(combined);
+}
+
+function hasSuperiorRecipientClause(text) {
+  const s = String(text || "").trim();
+  if (!s) return false;
+  return /(?:gửi|báo cáo|chuyển|nộp|phản hồi|trả lời|đăng ký|trình)\s+(?:kết quả\s+|văn bản\s+|danh sách\s+|hồ sơ\s+|ý kiến\s+)?(?:về|cho|đến|tới|lên)\s+\S+/iu.test(
+    s
+  );
+}
+
+function stripTrailingSuperiorRecipientClause(text) {
+  const s = String(text || "").trim();
+  if (!s) return "";
+  return s
+    .replace(
+      /(?:,\s*|\s+và\s+|\s+)(?:có\s+văn\s+bản\s+)?(?:gửi|báo cáo|chuyển|nộp)\s+(?:kết quả\s+|văn bản\s+)?(?:về|cho|đến|tới|lên)\s+[^.;]+$/iu,
+      ""
+    )
+    .replace(/[;,.\s]+$/, "")
+    .trim();
+}
+
+function applySuperiorReplyRule(
+  shortActionClause,
+  { requiresSuperiorReply = null, reportRecipientAgency = "", issuerClean = "" } = {}
+) {
+  const cleaned = String(shortActionClause || "").replace(/[.;]+$/, "").trim();
+  if (requiresSuperiorReply === true) {
+    const targetAgency = String(reportRecipientAgency || issuerClean || "").trim();
+    if (targetAgency && !hasSuperiorRecipientClause(cleaned)) {
+      if (!cleaned) {
+        return `tổng hợp, báo cáo gửi về ${targetAgency}`;
+      }
+      if (
+        /(?:báo cáo|góp ý|ý kiến|danh sách|số liệu|thông tin|kết quả|hồ sơ|phúc đáp|trả lời|đề xuất|đăng ký)$/iu.test(
+          cleaned
+        )
+      ) {
+        return `${cleaned} gửi về ${targetAgency}`;
+      }
+      return `${cleaned} và gửi về ${targetAgency}`;
+    }
+    return cleaned || "tổng hợp, báo cáo theo quy định";
+  }
+
+  if (requiresSuperiorReply === false) {
+    const withoutSend = stripTrailingSuperiorRecipientClause(cleaned);
+    return withoutSend || "tổ chức triển khai thực hiện theo quy định";
+  }
+
+  return cleaned;
+}
+
+function cleanShortActionClause(
+  rawText,
+  { issuerClean = "", hasDueDate = false, requiresSuperiorReply = null, title = "" } = {}
+) {
   const rawLines = String(rawText || "")
     .split(/\r?\n/)
     .map((l) => l.replace(/^[-•*+\d.)\s]+/, "").trim())
@@ -416,7 +485,21 @@ function cleanShortActionClause(rawText, { issuerClean = "", hasDueDate = false 
   }
 
   if (!chosen) {
-    chosen = `tổ chức triển khai thực hiện${issuerClean ? ` và có văn bản gửi về ${issuerClean}` : ""}`;
+    const needsReply =
+      typeof requiresSuperiorReply === "boolean"
+        ? requiresSuperiorReply
+        : inferSuperiorReplyRequirement({ title });
+    if (needsReply && issuerClean) {
+      if (/(?:lấy ý kiến|góp ý|tham gia ý kiến|xin ý kiến)/iu.test(String(title || ""))) {
+        chosen = `có ý kiến góp ý và gửi về ${issuerClean}`;
+      } else if (/(?:báo cáo|tổng hợp|thống kê)/iu.test(String(title || ""))) {
+        chosen = `tổng hợp, báo cáo gửi về ${issuerClean}`;
+      } else {
+        chosen = `tổ chức triển khai thực hiện và có văn bản gửi về ${issuerClean}`;
+      }
+    } else {
+      chosen = "tổ chức triển khai thực hiện theo quy định";
+    }
   }
   return lowercaseFirstForClause(chosen).replace(/[.;]+$/, "").trim();
 }
@@ -543,6 +626,7 @@ function buildDeterministicAssignmentPlan(doc = {}, cfg = DEFAULT_ND30_SETTINGS)
   const shortActionClause = cleanShortActionClause(doc.notes, {
     issuerClean,
     hasDueDate: Boolean(dueShort),
+    title: doc.title,
   });
 
   const { bodyParagraphs, closingLine } = buildTemplateBodyParagraphs({
@@ -775,7 +859,7 @@ function buildCongVanDocxBuffer(plan, cfg = DEFAULT_ND30_SETTINGS) {
       spaceAfterTwips: ptToTwips(2),
       runs: [
         buildRunXml(
-          `Số: ${formatDocNumberPadded(plan.documentNumber)}/${String(
+          `Số:        /${String(
             plan.symbolSuffix || `${settings.agencyCode}-${settings.departmentCode}`
           ).trim()}`,
           { fontSizePt: 13, bold: false }
@@ -797,7 +881,7 @@ function buildCongVanDocxBuffer(plan, cfg = DEFAULT_ND30_SETTINGS) {
       spaceBeforeTwips: ptToTwips(2),
       spaceAfterTwips: ptToTwips(2),
       runs: [
-        buildRunXml(formatStandardLocationDate(settings.location, new Date()), {
+        buildRunXml(formatDraftLocationDate(settings.location, new Date()), {
           fontSizePt: 13,
           bold: false,
           italic: true,
@@ -1142,6 +1226,88 @@ class Nd30DocxService {
     };
   }
 
+  async buildSuperiorAttachmentParts(doc, provider = "gemini") {
+    const attachments = Array.isArray(doc?.attachments) ? doc.attachments : [];
+    const superiorAtts = attachments.filter((att) => {
+      if (!att || !att.path || att.generatedByNd30 || att.isCompletionFile) return false;
+      if (att.category === "assignment" || att.category === "completed") return false;
+      return true;
+    });
+
+    const parts = [];
+    const attachedFileNames = [];
+    const normalizedProvider = String(provider || "gemini").trim().toLowerCase();
+    const supportsBinaryMedia = ["gemini", "claude", "openai", "gateway"].includes(
+      normalizedProvider
+    );
+    const mimeMap = {
+      pdf: "application/pdf",
+      png: "image/png",
+      jpg: "image/jpeg",
+      jpeg: "image/jpeg",
+      webp: "image/webp",
+    };
+
+    let extractDocxFn = null;
+    const getExtractDocxFn = () => {
+      if (extractDocxFn !== null) return extractDocxFn;
+      try {
+        const mod = require("./geminiService");
+        extractDocxFn =
+          typeof mod?.extractTextFromDocxBuffer === "function"
+            ? mod.extractTextFromDocxBuffer
+            : false;
+      } catch (_) {
+        extractDocxFn = false;
+      }
+      return extractDocxFn;
+    };
+
+    for (const att of superiorAtts.slice(0, 2)) {
+      try {
+        if (!fs.existsSync(att.path)) continue;
+        const stat = await fsp.stat(att.path);
+        if (!stat.isFile() || stat.size === 0 || stat.size > 20 * 1024 * 1024) continue;
+
+        const fileName = att.name || path.basename(att.path);
+        const ext = path.extname(att.path).replace(".", "").toLowerCase();
+        const fileBuf = await fsp.readFile(att.path);
+
+        if (mimeMap[ext]) {
+          if (!supportsBinaryMedia) continue;
+          parts.push({
+            inlineData: {
+              mimeType: mimeMap[ext],
+              data: fileBuf.toString("base64"),
+            },
+          });
+          attachedFileNames.push(fileName);
+        } else if (ext === "docx") {
+          const fn = getExtractDocxFn();
+          const extractedText = fn ? String(fn(fileBuf) || "").trim() : "";
+          if (extractedText) {
+            parts.push({
+              text: `[Nội dung tệp văn bản cấp trên: ${fileName}]\n${extractedText.slice(0, 15000)}`,
+            });
+            attachedFileNames.push(fileName);
+          }
+        } else if (["txt", "md", "csv", "json", "xml", "html"].includes(ext)) {
+          const rawText = fileBuf.toString("utf-8").trim();
+          if (rawText) {
+            parts.push({
+              text: `[Nội dung tệp văn bản cấp trên: ${fileName}]\n${rawText.slice(0, 15000)}`,
+            });
+            attachedFileNames.push(fileName);
+          }
+        }
+      } catch (_) {
+        // Bỏ qua tệp lỗi để không làm gián đoạn quá trình tạo Công văn NĐ30
+      }
+    }
+
+    return { parts, attachedFileNames };
+  }
+
   async draftPlanWithAi(doc, settings) {
     const activeAi = this.geminiService?.getActiveAiConfig?.() || {};
     const apiKey = String(activeAi.apiKey || process.env.GEMINI_API_KEY || "").trim();
@@ -1163,8 +1329,11 @@ class Nd30DocxService {
       ? doc.assignees.map((a) => `${a.displayName || a.userId} (${a.role === "coord" ? "Phối hợp" : "Chủ trì"})`).join(", ")
       : "";
 
+    const { parts: attachmentParts, attachedFileNames } =
+      await this.buildSuperiorAttachmentParts(doc, activeAi.provider || "gemini");
+
     const prompt = `Bạn là trợ lý văn thư hành chính Việt Nam theo Nghị định 30/2020/NĐ-CP.
-Hệ thống ĐÃ CỐ ĐỊNH sẵn khung mẫu Công văn giao việc dưới đây; bạn CHỈ cần rút gọn và điền các phần biến đổi (phần [THAY]) sao cho THẬT NGẮN GỌN, SÚC TÍCH đúng theo văn bản đến được cung cấp:
+Hệ thống ĐÃ CỐ ĐỊNH sẵn khung mẫu Công văn giao việc dưới đây; bạn CHỈ cần đọc kỹ nội dung văn bản cấp trên đính kèm (nếu có) và thông tin đầu vào để điền các phần biến đổi (phần [THAY]) sao cho THẬT NGẮN GỌN, CHÍNH XÁC, SÚC TÍCH:
 
 --- KHUNG MẪU CỐ ĐỊNH ---
 - Trích yếu: [THAY: subject dạng "V/v ..."]
@@ -1182,16 +1351,29 @@ Thông tin văn bản đầu vào:
 - Trích yếu gốc: ${doc.title || ""}
 - Đơn vị phụ trách: ${doc.department || "(Chưa chọn)"}
 - Cá nhân thực hiện: ${assignees || "(Chưa chọn)"}
-- Hạn hoàn thành: ${dueShort || "(Không nêu cụ thể)"}
-- Ghi chú / yêu cầu chi tiết: ${doc.notes || "(Không có)"}
+- Hạn hoàn thành: ${dueShort || "(Không nêu cụ thể)"}${
+      doc.notes ? `\n- Ghi chú / yêu cầu chi tiết: ${doc.notes}` : ""
+    }${
+      attachedFileNames.length > 0
+        ? `\n- Tệp văn bản cấp trên đính kèm (đã gửi kèm để đọc trực tiếp): ${attachedFileNames.join(", ")}`
+        : ""
+    }
 
 ⚠️ QUY TẮC BẮT BUỘC:
 1. "subject": Giữ sát trích yếu gốc dạng "V/v ..." (ngắn gọn, rõ ràng).
 2. "incomingDocType": Loại văn bản đến (thường là "Công văn", hoặc "Kế hoạch", "Thông báo", "Giấy mời", "Báo cáo", "Tờ trình", "Quyết định").
 3. "aboutClause": Bắt đầu bằng "về việc ..." (chữ thường sau "về việc"), khớp nội dung với "subject".
 4. "recipients": Mảng gồm đúng tên đơn vị nhận (mặc định: ${JSON.stringify(fallback.recipients)}).
-5. "shortActionClause": CHỈ 1 cụm hành động thật NGẮN GỌN (6 - 20 từ) để nối ngay sau "Tham mưu ${ubndShortName} ".
-   - Ví dụ chuẩn: "có ý kiến góp ý và gửi về Sở Nội vụ" hoặc "tổng hợp, báo cáo về Sở Tài chính" hoặc "triển khai thực hiện theo quy định".
+5. "requiresSuperiorReply" (boolean — RẤT QUAN TRỌNG):
+   - Đọc kỹ toàn bộ nội dung văn bản cấp trên đính kèm (đặc biệt phần đề nghị UBND xã/phường, nơi nhận báo cáo, địa chỉ gửi kết quả).
+   - Trả về true nếu văn bản cấp trên YÊU CẦU UBND xã/phường phải gửi báo cáo, có ý kiến góp ý, phúc đáp, cung cấp danh sách/số liệu hoặc gửi kết quả bằng văn bản về một cơ quan cấp trên.
+   - Trả về false nếu văn bản cấp trên CHỈ yêu cầu tổ chức triển khai thực hiện, tuyên truyền, phổ biến, đôn đốc hoặc thực hiện nội bộ tại địa phương mà KHÔNG yêu cầu gửi báo cáo/văn bản phản hồi về cơ quan cấp trên nào.
+6. "reportRecipientAgency" (string):
+   - Nếu "requiresSuperiorReply" là true: Ghi CHÍNH XÁC tên cơ quan cấp trên nhận báo cáo/văn bản phản hồi như nêu trong văn bản (ví dụ: "Sở Khoa học và Công nghệ", "Sở Nội vụ", "UBND tỉnh (qua Sở Tài chính)" — lưu ý cơ quan nhận báo cáo có thể khác với cơ quan ban hành). Nếu văn bản yêu cầu báo cáo lại nhưng không nêu cơ quan khác thì ghi theo cơ quan ban hành.
+   - Nếu "requiresSuperiorReply" là false: Bắt buộc trả về chuỗi rỗng "".
+7. "shortActionClause": CHỈ 1 cụm hành động thật NGẮN GỌN (6 - 22 từ) để nối ngay sau "Tham mưu ${ubndShortName} ":
+   - Nếu "requiresSuperiorReply" là true: BẮT BUỘC ghi rõ hành động và nơi gửi đúng theo "reportRecipientAgency" (ví dụ: "có ý kiến góp ý và gửi về Sở Nội vụ" hoặc "tổng hợp, báo cáo kết quả thực hiện gửi về Sở Khoa học và Công nghệ").
+   - Nếu "requiresSuperiorReply" là false: TUYỆT ĐỐI KHÔNG tự thêm "gửi về ..." hay "báo cáo về ..."; chỉ nêu hành động triển khai tại địa phương (ví dụ: "tổ chức triển khai thực hiện theo quy định" hoặc "tổ chức tuyên truyền, triển khai thực hiện trên địa bàn xã").
    - KHÔNG lặp lại "Tham mưu UBND...", KHÔNG lặp lại "Giao...", KHÔNG lặp lại "nghiên cứu nội dung Công văn nêu trên", KHÔNG ghi ngày tháng hạn chót (hệ thống tự gắn "${dueShort || ""}"), KHÔNG viết nhiều câu hay gạch đầu dòng.
 
 Trả về duy nhất 1 JSON hợp lệ:
@@ -1200,25 +1382,43 @@ Trả về duy nhất 1 JSON hợp lệ:
   "incomingDocType": "Công văn",
   "aboutClause": "về việc ...",
   "recipients": ${JSON.stringify(fallback.recipients)},
+  "requiresSuperiorReply": true,
+  "reportRecipientAgency": "",
   "shortActionClause": "..."
 }`;
 
-    try {
-      let text = "";
+    const requestParts = [...attachmentParts, { text: prompt }];
+    const callAiOnce = async (partsPayload) => {
       if (typeof this.geminiService?.callActiveAiForJson === "function") {
-        text = await this.geminiService.callActiveAiForJson({
-          parts: [{ text: prompt }],
+        return await this.geminiService.callActiveAiForJson({
+          parts: partsPayload,
           temperature: 0.1,
         });
-      } else {
-        const res = await this.callGeminiRestApi(apiKey, model, {
-          contents: [{ role: "user", parts: [{ text: prompt }] }],
-          generationConfig: {
-            temperature: 0.1,
-            responseMimeType: "application/json",
-          },
-        });
-        text = res?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      }
+      const res = await this.callGeminiRestApi(apiKey, model, {
+        contents: [{ role: "user", parts: partsPayload }],
+        generationConfig: {
+          temperature: 0.1,
+          responseMimeType: "application/json",
+        },
+      });
+      return res?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    };
+
+    try {
+      let text = "";
+      try {
+        text = await callAiOnce(requestParts);
+      } catch (attErr) {
+        if (attachmentParts.length > 0) {
+          console.warn(
+            "AI ND30 drafting with attachment failed, retrying metadata-only:",
+            attErr?.message || attErr
+          );
+          text = await callAiOnce([{ text: prompt }]);
+        } else {
+          throw attErr;
+        }
       }
       if (!text) return null;
       const cleaned = text.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
@@ -1236,12 +1436,28 @@ Trả về duy nhất 1 JSON hợp lệ:
       const aboutClause = parsed.aboutClause
         ? formatAboutClause(parsed.aboutClause)
         : meta.aboutClause;
-      const shortActionClause = parsed.shortActionClause
+
+      const requiresSuperiorReply =
+        typeof parsed.requiresSuperiorReply === "boolean"
+          ? parsed.requiresSuperiorReply
+          : null;
+      const reportRecipientAgency = String(parsed.reportRecipientAgency || "").trim();
+      const issuerClean = String(doc.issuer || "").trim();
+
+      const cleanedClause = parsed.shortActionClause
         ? cleanShortActionClause(parsed.shortActionClause, {
-            issuerClean: String(doc.issuer || "").trim(),
+            issuerClean,
             hasDueDate: Boolean(dueShort),
+            requiresSuperiorReply,
+            title: doc.title,
           })
         : meta.shortActionClause;
+
+      const shortActionClause = applySuperiorReplyRule(cleanedClause, {
+        requiresSuperiorReply,
+        reportRecipientAgency,
+        issuerClean,
+      });
 
       const { bodyParagraphs, closingLine } = buildTemplateBodyParagraphs({
         doc,
@@ -1330,7 +1546,10 @@ module.exports = {
   buildDeterministicAssignmentPlan,
   buildCongVanDocxBuffer,
   formatStandardLocationDate,
+  formatDraftLocationDate,
   normalizeCongVanSubject,
   ensureClosingPunctuation,
   cleanShortActionClause,
+  inferSuperiorReplyRequirement,
+  applySuperiorReplyRule,
 };

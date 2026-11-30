@@ -6,92 +6,167 @@
   <title>zOffice - Quản Lý Công Việc & Văn Bản</title>
   <link rel="icon" type="image/png" href="../../z.png" />
   <link rel="shortcut icon" type="image/x-icon" href="../../z.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="app-shell">
-    <!-- TOP HEADER -->
-    <header class="top-header">
-      <div class="brand-area">
+    <!-- LEFT NAVIGATION RAIL -->
+    <aside class="app-rail" aria-label="Điều hướng không gian làm việc">
+      <div class="rail-brand" title="zOffice - Quản Lý Công Việc &amp; Văn Bản">
         <div class="brand-logo">
           <img src="../../z.png" alt="zOffice" class="brand-logo-img" />
         </div>
-        <h1 class="brand-title">zOffice</h1>
-
-        <!-- Chuyển chế độ hiển thị: Công việc / Cổng Web / Chat với AI -->
-        <div class="view-mode-switcher" id="viewModeSwitcher">
-          <button
-            type="button"
-            class="view-mode-btn active"
-            data-view-mode="tasks"
-            title="Hiển thị danh sách công việc & văn bản"
-          >
-            📋 Công việc
-          </button>
-          <button
-            type="button"
-            class="view-mode-btn"
-            data-view-mode="web"
-            title="Mở trang web Hệ thống nhận văn bản đến (iOffice, vOffice, Egov...)"
-          >
-            🌐 Cổng Web
-          </button>
-          <button
-            type="button"
-            class="view-mode-btn"
-            data-view-mode="chat"
-            title="Trợ lý Chatbox AI đa mô hình (Gemini, OpenAI, Claude, Ollama) & hỏi đáp văn bản"
-          >
-            💬 Chat với AI
-          </button>
-          <button
-            type="button"
-            class="view-mode-btn"
-            data-view-mode="dashboard"
-            title="Dashboard tổng hợp tiến độ công việc của tất cả các phòng ban từ Google Sheet"
-          >
-            📊 Dashboard
-          </button>
-        </div>
+        <span class="rail-brand-text">zOffice</span>
       </div>
 
-      <div class="header-actions">
-        <!-- Cụm Zalo gọn gàng trên 1 hàng -->
-        <div class="zalo-status-pill" id="zaloStatusPill">
-          <button class="btn-zalo-chip" id="btnOpenZaloModal" title="Kết nối / Quản lý tài khoản Zalo">
-            <span class="status-dot disconnected" id="zaloStatusDot"></span>
-            <img id="zaloHeaderAvatar" class="zalo-header-avatar hidden" src="" alt="Avatar" />
-            <span id="zaloStatusText">Kết nối Zalo</span>
-          </button>
-          <span class="pill-divider hidden" id="zaloContactsDivider"></span>
-          <button class="btn-zalo-contacts-chip hidden" id="btnOpenContactsModal" title="Quản lý & Đồng bộ Danh bạ Zalo">
-            <span>📒 Danh bạ</span>
-            <span class="contact-count-badge" id="zaloContactCountText">0</span>
-          </button>
-        </div>
-
+      <nav class="view-mode-switcher" id="viewModeSwitcher">
         <button
-          class="btn btn-success-soft btn-sm"
-          id="btnOpenCompletionMatcher"
-          title="Đọc văn bản phản hồi của chuyên viên, tự động tìm phần Căn cứ văn bản cấp trên để khớp lệnh và đánh dấu hoàn thành nhiệm vụ"
+          type="button"
+          class="view-mode-btn active"
+          data-view-mode="tasks"
+          title="Hiển thị danh sách công việc &amp; văn bản"
         >
-          <span>✅ Khớp VB Hoàn Thành</span>
-        </button>
-
-        <button class="btn btn-primary btn-sm" id="btnCreateDoc">
-          <span>＋ Thêm Văn Bản</span>
+          <span class="rail-nav-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+              <path d="M9 12h6"></path>
+              <path d="M9 16h6"></path>
+            </svg>
+          </span>
+          <span class="rail-nav-label">Công việc</span>
         </button>
 
         <button
-          class="btn btn-icon-setting"
+          type="button"
+          class="view-mode-btn"
+          data-view-mode="web"
+          title="Mở trang web Hệ thống nhận văn bản đến (iOffice, vOffice, Egov...)"
+        >
+          <span class="rail-nav-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </span>
+          <span class="rail-nav-label">Cổng Web</span>
+        </button>
+
+        <button
+          type="button"
+          class="view-mode-btn"
+          data-view-mode="chat"
+          title="Trợ lý Chatbox AI đa mô hình (Gemini, OpenAI, Claude, Ollama) &amp; hỏi đáp văn bản"
+        >
+          <span class="rail-nav-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              <path d="M8 10h.01"></path>
+              <path d="M12 10h.01"></path>
+              <path d="M16 10h.01"></path>
+            </svg>
+          </span>
+          <span class="rail-nav-label">Chat AI</span>
+        </button>
+
+        <button
+          type="button"
+          class="view-mode-btn"
+          data-view-mode="dashboard"
+          title="Dashboard tổng hợp tiến độ công việc của tất cả các phòng ban từ Google Sheet"
+        >
+          <span class="rail-nav-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+              <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+              <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+            </svg>
+          </span>
+          <span class="rail-nav-label">Dashboard</span>
+        </button>
+      </nav>
+
+      <div class="rail-footer">
+        <button
+          type="button"
+          class="btn-icon-setting rail-setting-btn"
           id="btnOpenGeminiSettings"
-          title="Cài đặt AI Gemini tự động đọc văn bản"
+          title="Cài đặt hệ thống zOffice (AI, iOffice, NĐ 30/2020, Cập nhật)"
         >
-          <span>⚙️</span>
+          <span class="rail-nav-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </span>
+          <span class="rail-nav-label">Cài đặt</span>
           <span class="setting-key-dot" id="geminiKeyStatusDot"></span>
         </button>
       </div>
-    </header>
+    </aside>
+
+    <!-- MAIN CONTENT FRAME -->
+    <div class="app-main-frame">
+      <!-- TOP UTILITY HEADER -->
+      <header class="top-header">
+        <div class="brand-area">
+          <div class="header-title-stack">
+            <h1 class="brand-title" id="headerContextTitle">Quản lý Công việc &amp; Văn bản</h1>
+            <p class="header-subtitle" id="headerContextSubtitle">Điều hành văn bản đến, giao việc Zalo &amp; tạo công văn NĐ 30/2020</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <!-- Cụm Zalo gọn gàng trên 1 hàng -->
+          <div class="zalo-status-pill" id="zaloStatusPill">
+            <button type="button" class="btn-zalo-chip" id="btnOpenZaloModal" title="Kết nối / Quản lý tài khoản Zalo">
+              <span class="status-dot disconnected" id="zaloStatusDot"></span>
+              <img id="zaloHeaderAvatar" class="zalo-header-avatar hidden" src="" alt="Avatar" />
+              <span id="zaloStatusText">Kết nối Zalo</span>
+            </button>
+            <span class="pill-divider hidden" id="zaloContactsDivider"></span>
+            <button type="button" class="btn-zalo-contacts-chip hidden" id="btnOpenContactsModal" title="Quản lý &amp; Đồng bộ Danh bạ Zalo">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <span>Danh bạ</span>
+              <span class="contact-count-badge" id="zaloContactCountText">0</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-success-soft btn-sm"
+            id="btnOpenCompletionMatcher"
+            title="Đọc văn bản phản hồi của chuyên viên, tự động tìm phần Căn cứ văn bản cấp trên để khớp lệnh và đánh dấu hoàn thành nhiệm vụ"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span>Khớp VB Hoàn Thành</span>
+          </button>
+
+          <button type="button" class="btn btn-primary btn-sm" id="btnCreateDoc">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Thêm Văn Bản</span>
+          </button>
+        </div>
+      </header>
 
     <!-- WORKSPACE BODY (SUPPORTS TASKS ONLY, WEB PORTAL ONLY, OR SPLIT VIEW) -->
     <div class="workspace-body mode-tasks" id="workspaceBody">
@@ -100,19 +175,21 @@
         <div class="portal-toolbar">
           <div class="portal-nav-row">
             <div class="portal-nav-btns">
-              <button type="button" class="btn btn-secondary btn-xs" id="btnPortalBack" title="Quay lại trang trước">
-                ←
+              <button type="button" class="btn btn-secondary btn-xs btn-icon-only" id="btnPortalBack" title="Quay lại trang trước" aria-label="Quay lại">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
               </button>
-              <button type="button" class="btn btn-secondary btn-xs" id="btnPortalForward" title="Tiến tới trang sau">
-                →
+              <button type="button" class="btn btn-secondary btn-xs btn-icon-only" id="btnPortalForward" title="Tiến tới trang sau" aria-label="Tiến tới">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
               </button>
-              <button type="button" class="btn btn-secondary btn-xs" id="btnPortalReload" title="Tải lại trang">
-                ↻
+              <button type="button" class="btn btn-secondary btn-xs btn-icon-only" id="btnPortalReload" title="Tải lại trang" aria-label="Tải lại">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
               </button>
             </div>
 
             <form id="portalUrlForm" class="portal-url-form">
-              <span class="portal-url-icon">🌐</span>
+              <span class="portal-url-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+              </span>
               <input
                 type="text"
                 id="portalUrlInput"
@@ -127,16 +204,18 @@
               id="btnSavePortalBookmark"
               title="Lưu trang web hiện tại vào thanh truy cập nhanh"
             >
-              ⭐ Lưu cổng
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <span>Lưu cổng</span>
             </button>
 
             <button
               type="button"
               class="btn btn-ghost btn-xs"
               id="btnFillIofficeLoginNow"
-              title="Tự động điền Tài khoản & Mật khẩu đã lưu và bấm Đăng nhập ngay trên trang iOffice hiện tại"
+              title="Tự động điền Tài khoản &amp; Mật khẩu đã lưu và bấm Đăng nhập ngay trên trang iOffice hiện tại"
             >
-              🔑 Đăng nhập ngay
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+              <span>Đăng nhập ngay</span>
             </button>
           </div>
 
@@ -174,13 +253,16 @@
           <div class="chatbox-sidebar-top">
             <div class="chatbox-brand">
               <span class="chatbox-brand-badge">Chatbox AI</span>
-              <span class="chatbox-brand-sub">Đa mô hình • Tích hợp Văn bản</span>
+              <span class="chatbox-brand-sub">Đa mô hình • Văn bản</span>
             </div>
             <button type="button" class="btn btn-ai btn-sm chatbox-new-btn" id="btnNewAiChat">
-              ＋ Cuộc trò chuyện mới
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              <span>Cuộc trò chuyện mới</span>
             </button>
             <div class="chatbox-search-wrap">
-              <span class="chatbox-search-icon">🔍</span>
+              <span class="chatbox-search-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              </span>
               <input
                 type="text"
                 id="aiChatSearchInput"
@@ -193,7 +275,8 @@
 
           <div class="chatbox-sidebar-footer">
             <button type="button" class="btn btn-secondary btn-sm chatbox-settings-btn" id="btnOpenAiChatSettings">
-              ⚙️ Cài đặt Model & API
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+              <span>Cài đặt Model &amp; API</span>
             </button>
           </div>
         </aside>
@@ -203,8 +286,8 @@
           <!-- Top Bar -->
           <div class="chatbox-header">
             <div class="chatbox-header-left">
-              <button type="button" class="btn btn-ghost btn-xs" id="btnToggleChatSidebar" title="Ẩn / Hiện thanh cuộc trò chuyện">
-                ☰
+              <button type="button" class="btn btn-ghost btn-xs btn-icon-only" id="btnToggleChatSidebar" title="Ẩn / Hiện thanh cuộc trò chuyện" aria-label="Ẩn/Hiện thanh bên">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
               </button>
               <input
                 type="text"
@@ -368,8 +451,13 @@
         <!-- SUMMARY STATS & 3 MAIN TABS -->
         <section class="tabs-and-stats-bar">
           <div class="main-tabs" role="tablist">
-            <button class="tab-btn active" data-tab="processing" id="tabBtnProcessing">
-              <span class="tab-icon processing-icon">⏳</span>
+            <button type="button" class="tab-btn active" data-tab="processing" id="tabBtnProcessing" role="tab">
+              <span class="tab-icon processing-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </span>
               <div class="tab-text-group">
                 <span class="tab-title">Đang xử lý</span>
                 <span class="tab-desc">Trong hạn xử lý</span>
@@ -377,8 +465,14 @@
               <span class="tab-badge processing-badge" id="badgeProcessing">0</span>
             </button>
 
-            <button class="tab-btn" data-tab="overdue" id="tabBtnOverdue">
-              <span class="tab-icon overdue-icon">🚨</span>
+            <button type="button" class="tab-btn" data-tab="overdue" id="tabBtnOverdue" role="tab">
+              <span class="tab-icon overdue-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+              </span>
               <div class="tab-text-group">
                 <span class="tab-title">Quá hạn</span>
                 <span class="tab-desc">Cần đôn đốc ngay</span>
@@ -386,8 +480,13 @@
               <span class="tab-badge overdue-badge" id="badgeOverdue">0</span>
             </button>
 
-            <button class="tab-btn" data-tab="completed" id="tabBtnCompleted">
-              <span class="tab-icon completed-icon">✅</span>
+            <button type="button" class="tab-btn" data-tab="completed" id="tabBtnCompleted" role="tab">
+              <span class="tab-icon completed-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+              </span>
               <div class="tab-text-group">
                 <span class="tab-title">Đã xử lý</span>
                 <span class="tab-desc">Hoàn thành nhiệm vụ</span>
@@ -399,7 +498,12 @@
           <!-- Filter & Search Controls -->
           <div class="filter-bar">
             <div class="search-box">
-              <span class="search-icon">🔍</span>
+              <span class="search-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
               <input
                 type="text"
                 id="searchInput"
@@ -408,7 +512,7 @@
             </div>
 
             <select id="filterDepartment" class="filter-select" title="Lọc theo phòng ban chuyên môn">
-              <option value="">🏢 Tất cả phòng ban</option>
+              <option value="">Tất cả phòng ban</option>
               <option value="Phòng Kinh tế">Phòng Kinh tế</option>
               <option value="Phòng Văn hóa - Xã hội">Phòng Văn hóa - Xã hội</option>
               <option value="Công an">Công an</option>
@@ -419,46 +523,65 @@
             </select>
 
             <select id="filterAssignee" class="filter-select" title="Lọc theo người phụ trách">
-              <option value="">👤 Tất cả người phụ trách</option>
+              <option value="">Tất cả người phụ trách</option>
             </select>
 
             <select id="filterPriority" class="filter-select" title="Lọc theo mức độ khẩn">
-              <option value="">⚡ Tất cả độ khẩn</option>
-              <option value="urgent">🔥 Hỏa tốc / Thượng khẩn</option>
-              <option value="important">⚠️ Khẩn / Quan trọng</option>
-              <option value="normal">📄 Thường</option>
+              <option value="">Tất cả độ khẩn</option>
+              <option value="urgent">Hỏa tốc / Thượng khẩn</option>
+              <option value="important">Khẩn / Quan trọng</option>
+              <option value="normal">Thường</option>
             </select>
 
-            <button
-              type="button"
-              class="btn btn-secondary btn-sm"
-              id="btnOpenStorageSettings"
-              title="Cấu hình nơi lưu trữ file văn bản (mỗi văn bản giao việc tạo 1 thư mục theo Số/Ký hiệu)"
-            >
-              📁 Nơi lưu văn bản
-            </button>
+            <div class="filter-actions-group">
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                id="btnOpenStorageSettings"
+                title="Cấu hình nơi lưu trữ file văn bản (mỗi văn bản giao việc tạo 1 thư mục theo Số/Ký hiệu)"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Nơi lưu</span>
+              </button>
 
-            <button
-              type="button"
-              class="btn btn-sheet btn-sm"
-              id="btnSyncAllToGoogleSheet"
-              title="Đẩy toàn bộ công việc lên Google Sheet tổng hợp trung tâm"
-            >
-              ☁️ Đồng bộ Sheet
-            </button>
+              <button
+                type="button"
+                class="btn btn-sheet btn-sm"
+                id="btnSyncAllToGoogleSheet"
+                title="Đẩy toàn bộ công việc lên Google Sheet tổng hợp trung tâm"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="16 16 12 12 8 16"></polyline>
+                  <line x1="12" y1="12" x2="12" y2="21"></line>
+                  <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"></path>
+                </svg>
+                <span>Đồng bộ Sheet</span>
+              </button>
 
-            <button
-              type="button"
-              class="btn btn-secondary btn-sm"
-              id="btnOpenAppsScriptDashboard"
-              title="Mở Dashboard Apps Script theo dõi tiến độ tất cả phòng ban"
-            >
-              📊 Dashboard Tổng hợp
-            </button>
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                id="btnOpenAppsScriptDashboard"
+                title="Mở Dashboard Apps Script theo dõi tiến độ tất cả phòng ban"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                <span>Dashboard</span>
+              </button>
 
-            <button class="btn btn-danger-soft hidden" id="btnBulkRemindOverdue" title="Gửi tin nhắn Zalo nhắc tất cả văn bản đang quá hạn">
-              💬 Gửi Zalo đôn đốc tất cả quá hạn
-            </button>
+              <button type="button" class="btn btn-danger-soft btn-sm hidden" id="btnBulkRemindOverdue" title="Gửi tin nhắn Zalo nhắc tất cả văn bản đang quá hạn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <span>Đôn đốc quá hạn</span>
+              </button>
+            </div>
           </div>
         </section>
 
@@ -621,8 +744,9 @@
           </div>
         </div>
       </section>
-    </div>
-  </div>
+    </div><!-- /.workspace-body -->
+    </div><!-- /.app-main-frame -->
+  </div><!-- /.app-shell -->
 
   <!-- ========================================================================= -->
   <!-- MODAL 1: THÊM / CHỈNH SỬA VĂN BẢN CẦN XỬ LÝ                               -->
@@ -762,15 +886,6 @@
                 <option value="urgent">🔥 Hỏa tốc / Thượng khẩn</option>
               </select>
             </div>
-          </div>
-
-          <div class="form-group">
-            <label for="docNotesInput">Nội dung chỉ đạo / Ghi chú xử lý</label>
-            <textarea
-              id="docNotesInput"
-              rows="3"
-              placeholder="Ghi chú yêu cầu xử lý, nội dung giao việc cụ thể cho người phụ trách..."
-            ></textarea>
           </div>
 
           <!-- Đính kèm tệp văn bản (Lưu chung vào 1 thư mục theo Số/Ký hiệu văn bản) -->
